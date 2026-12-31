@@ -20,6 +20,11 @@ h1{font-size:clamp(2.5rem,10vw,5.8rem);line-height:1.02;margin:18px 0 12px;font-
 .sub{font-size:clamp(1rem,3.5vw,1.25rem);color:#eee1ff;margin:20px auto 0;max-width:540px}
 button{margin-top:30px;border:0;border-radius:999px;padding:15px 25px;background:linear-gradient(100deg,#ffcf70,#ff7db8);color:#24102f;font-size:1rem;font-weight:850;box-shadow:0 8px 35px #ff7db866;cursor:pointer}
 button:active{transform:scale(.97)}
+.return-area{margin-top:18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.share-btn{margin-top:0;padding:12px 18px;font-size:.92rem;box-shadow:none}
+.whatsapp{background:#25D366;color:#062b16}
+.telegram{background:#229ED9;color:#fff}
+.return-note{margin:12px auto 0;color:#d8c8f0;font-size:.82rem;max-width:520px}
 .hidden{display:none}
 .signature{margin-top:26px;color:#cbbce8;font-size:.85rem;letter-spacing:.08em}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
@@ -54,6 +59,18 @@ function frame(){
 frame();
 document.getElementById('celebrate').addEventListener('click',()=>{
  for(let i=0;i<7;i++)setTimeout(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.48)),i*180);
+});
+
+// Shareable return-wish buttons. Receiver chooses a chat and presses Send.
+const wishText = "Happy New Year 2027! 🎆✨ May your year be filled with happiness, peace, love and beautiful new beginnings. ❤️";
+// Directly open the creator's chat with the wish pre-filled.
+const creatorWhatsApp = "916361697039";
+const creatorTelegram = "NTRREBEL25";
+document.getElementById('waWish').addEventListener('click',()=>{
+ window.open("https://wa.me/"+creatorWhatsApp+"?text="+encodeURIComponent(wishText),"_blank");
+});
+document.getElementById('tgWish').addEventListener('click',()=>{
+ window.open("https://t.me/"+creatorTelegram+"?text="+encodeURIComponent(wishText),"_blank");
 });
 setInterval(()=>burst(innerWidth*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.45)),1800);
 </script>
